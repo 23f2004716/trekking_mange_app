@@ -1,5 +1,5 @@
 from db import db
-from models import User, UserRole, StaffProfile, Trek, Booking, BookingStatus, TrekStatus, PaymentStatus
+from models.models import *
 from werkzeug.security import generate_password_hash
 from datetime import date
 
@@ -74,7 +74,7 @@ def seed_treks():
         db.session.add(Trek(
             name = "Mount Fuji Trek",
             destination = "Tokyo",
-            difficulty = "TrekDifficulty.MODERATE",
+            difficulty = TrekDifficulty.MODERATE,
             duration = 5,
             total_slots = 50,
             available_slots = 30,
@@ -111,3 +111,12 @@ def seed_bookings():
             db.session.commit()
 
         
+from app import app
+
+with app.app_context():
+    seed_users()
+    seed_staff()
+    seed_treks()
+    seed_bookings()
+
+print("Seeding complete!")

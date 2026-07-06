@@ -2,7 +2,9 @@ from flask import Flask
 
 from flask_migrate import Migrate
 from db import db
-from config import Config
+from config.config import Config
+from routes.auth import auth
+from routes.admin import admin
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -10,6 +12,11 @@ app.config.from_object(Config)
 db.init_app(app)
 
 migrate = Migrate(app, db)
+app.register_blueprint(auth)
+app.register_blueprint(admin)
+
+
+
 
 with app.app_context():
     from models import *

@@ -1,2 +1,3 @@
-from flask_sqlalchemy import SQLAlchemy as db
-sql_db_instance = db()
+from flask_sqlalchemy import SQLAlchemy
+
+db = SQLAlchemy()
