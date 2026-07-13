@@ -116,7 +116,7 @@ class User(BaseModel):
         default= True
     )
     
-    blacklisted_reason = db.Column(
+    blacklist_reason = db.Column(
         db.String(255),
         nullable = True
     )
@@ -223,7 +223,7 @@ class StaffProfile(BaseModel):
         
     )
     
-    designation = db.Column(
+    destination = db.Column(
         db.String(100)
     )
     
@@ -458,73 +458,6 @@ class TrekReview(BaseModel):
     )
     
 
-class ExportJob(BaseModel):
-    
-    __tablename__ = "export_jobs"
-    
-    user_id = db.Column(
-        db.Integer,
-        db.ForeignKey("users.id"),
-        nullable = False
-    )
-    
-    file_path = db.Column(
-        db.String(255)
-    )
-    
-    status = db.Column(
-        db.Enum(ExportStatus),
-        default = ExportStatus.PENDING,
-        nullable  = False
-    )
-    
-    completed_at = db.Column(
-        db.DateTime
-    )
-    
-    download_url = db.Column(
-        db.String(255)
-    )
-    
-    user = db.relationship(
-        "User",
-        back_populates = "export_jobs"
-    )
-    
-
-class Notification(BaseModel):
-    
-    __tablename__ = "notifications"
-    
-    user_id = db.Column(
-        db.Integer,
-        db.ForeignKey("users.id"),
-        nullable = False
-    )
-    
-    message = db.Column(
-        db.Text,
-        nullable = False
-    )
-    
-    is_read = db.Column(
-        db.Boolean,
-        default = False
-    )
-    
-    type = db.Column(
-        db.Enum(NotificationType),
-        nullable = False,
-        default = NotificationType.BOOKING
-    )
-    
-    user = db.relationship(
-        "User",
-        back_populates = "notifications"
-    )
-    
-
-class Report(BaseModel):
     
     __tablename__ = "report_logs"
     

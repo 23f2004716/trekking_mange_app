@@ -11,6 +11,27 @@ def login_required(f):
         return f(*args, **kwargs)
     return decorated_func
 
+def role_required(role):
+    def decorator(f):
+        @wraps(f)
+        def wrapper(*args, **kwargs):
+
+            if 'user_id' not in session:
+                flash("Please log in to access this page.", "warning")
+                return redirect(url_for('auth.login'))
+
+            stored_role = session.get('role')
+            required_role = role.value if isinstance(role, UserRole) else role
+
+            if str(stored_role).lower() != str(required_role).lower():
+                flash("You do not have permission to access this page.", "danger")
+                return redirect(url_for('auth.login'))
+
+            return f(*args, **kwargs)
+
+        return wrapper
+    return decorator
+
 def admin_required(f):
     @wraps(f)
     def decorated_func(*args, **kwargs):

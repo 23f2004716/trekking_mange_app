@@ -1,0 +1,101 @@
+<div class="card border-0 shadow-lg rounded-4">
+
+    <div class="card-header bg-white">
+
+        <h4 class="fw-bold mb-0">
+            Trekkers
+        </h4>
+
+    </div>
+
+    {% include "admin/search.html" %}
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                    <th class="text-center">Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for user in recent_users %}
+
+                <tr>
+                    <td>{{ user.id }}</td>
+
+                    <td>{{ user.name }}</td>
+
+                    <td>{{ user.email }}</td>
+
+                    <td>{{ user.mobile_number }}</td>
+
+                    <td>
+
+                        {% if user.is_active %}
+
+                            <span class="badge bg-success">
+                                Active
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">
+                                Blacklisted
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td class="text-center">
+
+                        {% if user.is_active %}
+
+                        <form class="d-inline"
+                              method="POST"
+                              action="{{ url_for('admin.blacklist_user', user_id=user.id) }}">
+
+                            <button class="btn btn-danger btn-sm">
+                                Blacklist
+                            </button>
+
+                        </form>
+
+                        {% else %}
+
+                        <form class="d-inline"
+                              method="POST"
+                              action="{{ url_for('admin.unblacklist_user', user_id=user.id) }}">
+
+                            <button class="btn btn-success btn-sm">
+                                Activate
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+                    </td>
+
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+</div>

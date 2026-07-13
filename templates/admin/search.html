@@ -1,0 +1,15 @@
+<div class="row">
+    <div class="col-12">
+        <form action="{{ url_for('admin.search')}}" method="GET" class="d-flex my-3">
+            <input type="text" value="default value" name="query" class="form-control me-2" placeholder="Enter search keyboard" required>
+            <select name="scope" class="form-select me-2">
+                <option value="">Select Search Scope</option>
+                <option value="trek">Trek</option>
+                <option value="user">User</option>
+                <option value="staff">Staff</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Search</button>
+
+        </form>
+    </div>
+</div>

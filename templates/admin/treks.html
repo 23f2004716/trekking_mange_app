@@ -1,0 +1,130 @@
+<div class="card border-0 shadow-lg rounded-4">
+    <div class="card-header bg-white d-flex justify-content-between">
+        <div>
+            <h3>
+                Trek Management
+            </h3>
+            <small>
+                Manage all available treks
+            </small>
+        </div>
+
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#createTrekModal" type="button">
+            <i class="bi bi-patch-plus-fill"></i>
+            Treks
+        </button>
+    </div>
+
+
+            {% include "admin/search.html" %}
+
+    
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Destination</th>
+                    <th scope="col">Difficulty</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Av slots</th>
+                    <th scope="col">Total slots</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Staff</th>
+                    <th class="text-center">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                {% for trek in recent_treks %}
+
+                <tr>
+                    <td>{{ trek.id }}</td>
+
+                    <td>
+                        <strong>
+                            {{ trek.name }}
+                        </strong>
+                    </td>
+
+                    <td>{{ trek.destination }}</td>
+
+                    <td> <span class="badge bg-info"> {{ trek.difficulty }} </span></td>
+
+                    <td>{{ trek.duration }} Days</td>
+
+                    <td class="d-flex">
+                        <i class="bi bi-currency-rupee fs-3"></i>
+                        {{ trek.price }}
+                    </td>
+
+                    <td>{{ trek.available_slots }}</td>
+
+                    <td>{{ trek.total_slots }}</td>
+
+                    <td>
+                        {% if trek.status.value == "Approved" %}
+                        <span class="badge bg-success">
+                            {{ trek.status.value }}
+                        </span>
+
+                        {% elif trek.status.value == "Pending" %}
+                        <span class="badge bg-danger">
+                            {{ trek.status.value }}
+                        </span>
+
+                        {% elif trek.status.value == "Completed" %}
+                        <span class="badge bg-info">
+                            {{ trek.status.value }}
+                        </span>
+
+                        {% else %}
+                        <span class="badge bg-secondary">
+                            {{ trek.status }}
+                        </span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if trek.staff %}
+                        {{trek.staff.name}}
+                        {% else %}
+
+                        <span class="text-muted">
+                        Not Assigned
+                        </span>
+                        {% endif %}
+
+                    </td>
+                    <td>
+                        <a href="{{ url_for('admin.edit_trek', trek_id=trek.id) }}"
+                            class="btn btn-sm btn-outline-primary mx-2">
+                                <i class="bi bi-pencil-square"></i>
+                        </a>
+                        <form action="{{ url_for('admin.delete_trek', trek_id=trek.id) }}"
+                              method="POST"
+                              style="display:inline;">
+
+                            <button
+                                type="submit"
+                                class="btn btn-sm btn-outline-danger"
+                                onclick="return confirm('Are you sure you want to delete this trek?')">
+
+                                <i class="bi bi-trash"></i>
+
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+
+            </tbody>
+        </table>
+    </div>
+    
+{% include "admin/common_modal.html"%}
+</div>

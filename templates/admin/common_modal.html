@@ -1,0 +1,283 @@
+<div
+  class="modal fade"
+  id="createTrekModal"
+  tabindex="-1"
+  aria-labelledby="createTrekModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <form
+        action="{% if trek %}
+                             {{ url_for('admin.edit_trek', trek_id=trek.id) }}
+                          {% else %}
+                             {{ url_for('admin.create_trek') }}
+                          {% endif %}"
+        method="POST"
+      >
+        <div class="modal-header">
+          <h2 class="modal-title">
+            {% if trek %} Edit Trek {% else %} Create Trek {% endif %}
+          </h2>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+          ></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="trekName" class="form-label"> Trek Name </label>
+              <input
+                type="text"
+                class="form-control"
+                id="trekName"
+                name="name"
+                value="{% if trek %}{{ trek.name }}{% endif %}"
+                required
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label for="trekLocation" class="form-label"> Destination </label>
+              <input
+                type="text"
+                class="form-control"
+                id="trekLocation"
+                name="destination"
+                value="{% if trek %}{{ trek.destination }}{% endif %}"
+                required
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label for="trekDifficulty" class="form-label">
+                Difficulty
+              </label>
+              <select
+                class="form-control"
+                id="trekDifficulty"
+                name="difficulty"
+                required
+              >
+                <option value="" disabled selected>Select Difficulty</option>
+                <option
+                  value="Easy"
+                  {%
+                  if
+                  trek
+                  and
+                  trek.difficulty.value =="Easy"
+                  %}selected{%
+                  endif
+                  %}
+                >
+                  Easy
+                </option>
+                <option
+                  value="Moderate"
+                  {%
+                  if
+                  trek
+                  and
+                  trek.difficulty.value == "Moderate"
+                  %}selected{%
+                  endif
+                  %}
+                >
+                  Moderate
+                </option>
+                <option
+                  value="Hard"
+                  {%
+                  if
+                  trek
+                  and
+                  trek.difficulty.value == "Hard"
+                  %}selected{%
+                  endif
+                  %}
+                >
+                  Hard
+                </option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label for="trekDuration" class="form-label"> Duration </label>
+              <input
+                type="text"
+                class="form-control"
+                id="trekDuration"
+                name="duration"
+                value="{% if trek %}{{ trek.duration }}{% endif %}"
+                required
+              />
+            </div>
+
+            <div class="col-md-4">
+              <label for="trekPrice" class="form-label"> Price </label>
+              <input
+                type="number"
+                class="form-control"
+                id="trekPrice"
+                name="price"
+                step="0.01"
+                value="{% if trek %}{{ trek.price }}{% endif %}"
+                required
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label for="total_slots" class="form-label"> Total Slots </label>
+              <input
+                type="number"
+                class="form-control"
+                id="total_slots"
+                name="total_slots"
+                value="{% if trek %}{{ trek.total_slots }}{% endif %}"
+                required
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label for="available_slots" class="form-label">
+                Available Slots
+              </label>
+              <input
+                type="number"
+                class="form-control"
+                id="available_slots"
+                name="available_slots"
+                value="{% if trek %}{{trek.available_slots}}{% endif %}"
+                required
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label for="start_date" class="form-label"> Start Date </label>
+              <input
+                type="date"
+                class="form-control"
+                id="start_date"
+                name="start_date"
+                value="{% if trek %}{{ trek.start_date }}{% endif %}"
+                required
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label for="end_date" class="form-label"> End Date </label>
+              <input
+                type="date"
+                class="form-control"
+                id="end_date"
+                name="end_date"
+                value="{% if trek %}{{ trek.end_date }}{% endif %}"
+                required
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label for="assigned_staff" class="form-label">
+                Assigned Staff
+              </label>
+              <select
+                class="form-control"
+                id="assigned_staff"
+                name="assigned_staff_id"
+                required
+              >
+                <option value="" disabled selected>Select Staff</option>
+                {% for staff in staff_members %}
+                <option
+                  value="{{ staff.id }}"
+                  {%
+                  if
+                  trek
+                  and
+                  trek.assigned_staff_id == "staff.id"
+                  %}selected{%
+                  endif
+                  %}
+                >
+                  {{ staff.name }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="status" class="form-label"> Status </label>
+              <select class="form-control" id="status" name="status" required>
+                {% for status in ["Pending", "Approved", "Open", "Closed",
+                "Completed"] %}
+                <option
+                  value="{{ status }}"
+                  {%
+                  if
+                  trek
+                  and
+                  trek.status.value=="status"
+                  %}
+                  selected
+                  {%
+                  endif
+                  %}
+                >
+                  {{ status }}
+                </option>
+
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="col-md-12">
+              <label for="trekDiscription" class="form-label">
+                Description
+              </label>
+              <textarea
+                class="form-control"
+                id="trekDiscription"
+                name="description"
+                rows="5"
+              >
+                                        {% if trek %}{{trek.description}}{% endif %}
+                            </textarea
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Cancel
+          </button>
+
+          {% if trek %}
+
+          <button type="submit" class="btn btn-warning">
+            <i class="bi bi-pencil-square"></i>
+            Update Trek
+          </button>
+
+          {% else %}
+
+          <button type="submit" class="btn btn-success">
+            <i class="bi bi-plus-square-fill"></i>
+            Create Trek
+          </button>
+
+          {% endif %}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

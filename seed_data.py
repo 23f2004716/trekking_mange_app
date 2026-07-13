@@ -58,7 +58,7 @@ def seed_staff():
                 status = True,
                 is_approved = True,
                 joining_date = date(2020, 1, 15),
-                designation = "Senior Trek Guide",
+                destination = "Senior Trek Guide",
                 description = "Experienced Trek Guide Passionate and experienced trek guide with extensive knowledge of mountain trails, wilderness navigation, and outdoor safety. Skilled in leading groups of all experience levels through challenging terrains while ensuring a safe, enjoyable, and memorable trekking experience. Proficient in route planning, risk assessment, first aid, and emergency response. Strong communication and leadership skills enable me to educate trekkers about local culture, wildlife, and environmental conservation while fostering teamwork and confidence on every adventure. Dedicated to delivering exceptional customer experiences through professionalism, reliability, and a deep love for the outdoors."
             )
         )

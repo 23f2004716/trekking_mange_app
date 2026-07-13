@@ -1,0 +1,186 @@
+<div class="card border-0 shadow-lg rounded-4">
+
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+
+        <div>
+            <h4 class="fw-bold mb-0">
+                👨‍💼 Trekking Staff
+            </h4>
+        </div>
+
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#createStaffModal">
+            <i class="bi bi-patch-plus-fill"></i>
+            Create Staff
+        </button>
+
+    </div>
+
+    {% include "admin/search.html" %}
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Availability</th>
+                    <th>Approval</th>
+                    <th>Account</th>
+                    <th class="text-center">Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for staff in recent_staff %}
+
+                <tr>
+
+                    <td>{{ staff.id }}</td>
+
+                    <td>{{ staff.name }}</td>
+
+                    <td>{{ staff.email }}</td>
+
+                    <td>{{ staff.mobile_number }}</td>
+
+                    <!-- Availability -->
+
+                    <td>
+
+
+
+
+                        {% if staff.profile.status %}
+                        <span class="badge bg-success">
+                            Available
+                        </span>
+                        {% else %}
+                        <span class="badge bg-secondary">
+                            Unavailable
+                        </span>
+                        {% endif %}
+
+                    </td>
+
+                    <!-- Approval -->
+
+                    <td>
+
+                        {% if staff.profile.is_approved %}
+                        <span class="badge bg-primary">
+                            Approved
+                        </span>
+                        {% else %}
+                        <span class="badge bg-warning text-dark">
+                            Pending
+                        </span>
+                        {% endif %}
+
+                    </td>
+
+                    <!-- Account -->
+
+                    <td>
+
+                        {% if staff.is_active %}
+                        <span class="badge bg-success">
+                            Active
+                        </span>
+                        {% else %}
+                        <span class="badge bg-danger">
+                            Blacklisted
+                        </span>
+                        {% endif %}
+
+                    </td>
+
+                    <!-- Actions -->
+
+                    <td class="text-center">
+
+                        <!-- Availability -->
+
+                        <form class="d-inline" method="POST"
+                            action="{{ url_for('admin.toggle_staff_status', user_id=staff.id) }}">
+
+                            <button class="btn btn-warning btn-sm">
+
+                                {% if staff.profile and staff.profile.status %}
+                                    Available
+                                {% else %}
+                                    Unavailable
+                                {% endif %}
+
+                            </button>
+
+                        </form>
+
+                        <!-- Approval -->
+
+                        <form class="d-inline" method="POST"
+                            action="{{ url_for('admin.toggle_staff_approval', user_id=staff.id) }}">
+
+                            <button class="btn btn-info btn-sm">
+
+
+
+                                {% if staff.profile and staff.profile.is_approved %}
+                                    Reject
+                                {% else %}
+                                    Approve
+                                {% endif %}
+
+                            </button>
+
+                        </form>
+
+                        <!-- Blacklist -->
+
+                        {% if staff.is_active %}
+
+                        <form class="d-inline" method="POST"
+                            action="{{ url_for('admin.blacklist_user', user_id=staff.id) }}">
+
+                            <button class="btn btn-danger btn-sm">
+                                Blacklist
+                            </button>
+
+                        </form>
+
+                        {% else %}
+
+                        <form class="d-inline" method="POST"
+                            action="{{ url_for('admin.unblacklist_user', user_id=staff.id) }}">
+
+                            <button class="btn btn-success btn-sm">
+                                Activate
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% include "admin/create_staff.html" %}
+
+</div>

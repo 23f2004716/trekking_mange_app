@@ -9,6 +9,8 @@
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous"
     />
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
    
  
     <title>{% block title %}Document{% endblock %}</title>
@@ -17,7 +19,7 @@
   
 
 
-    <div class="container mt-5 main-content">
+    <div class="container-fluid px-4 py-4 main-content">
        <!-- d-flex justify-content-center align-items-center vh-75  -->
       <!-- Flash Messages -->
       {% with messages = get_flashed_messages(with_categories=true) %} {% if

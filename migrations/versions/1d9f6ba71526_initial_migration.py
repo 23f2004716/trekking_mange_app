@@ -1,8 +1,8 @@
 """Initial migration
 
-Revision ID: 2f2579f5761d
+Revision ID: 1d9f6ba71526
 Revises: 
-Create Date: 2026-07-02 16:09:00.610032
+Create Date: 2026-07-10 11:24:36.056699
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '2f2579f5761d'
+revision = '1d9f6ba71526'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -35,7 +35,7 @@ def upgrade():
     sa.Column('mobile_number', sa.String(length=20), nullable=False),
     sa.Column('role', sa.Enum('ADMIN', 'STAFF', 'TREKKER', name='userrole'), nullable=False),
     sa.Column('is_active', sa.Boolean(), nullable=True),
-    sa.Column('blacklisted_reason', sa.String(length=255), nullable=True),
+    sa.Column('blacklist_reason', sa.String(length=255), nullable=True),
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
     sa.Column('created_at', sa.DateTime(), nullable=True),
     sa.Column('updated_at', sa.DateTime(), nullable=True),
@@ -74,7 +74,7 @@ def upgrade():
     sa.Column('status', sa.Boolean(), nullable=False),
     sa.Column('is_approved', sa.Boolean(), nullable=False),
     sa.Column('joining_date', sa.DateTime(), nullable=True),
-    sa.Column('designation', sa.String(length=100), nullable=True),
+    sa.Column('destination', sa.String(length=100), nullable=True),
     sa.Column('description', sa.String(length=255), nullable=True),
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
     sa.Column('created_at', sa.DateTime(), nullable=True),

@@ -1,0 +1,73 @@
+<div class="card border-0 shadow-lg rounded-4">
+    <div class="card-header bg-white d-flex justify-content-between align-item-center py-3">
+        <div>
+            <h2>Recent Bookings</h2>
+            <small class="text-muted">
+                Latest booking records
+            </small>
+        </div>
+    </div>
+</div>
+
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col">Booking ID</th>
+                <th scope="col">User Name</th>
+                <th scope="col">Trek Name</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Payment Status</th>
+                <th scope="col">Booking Date</th>
+                <th scope="col">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in recent_bookings %}
+            <tr>
+                <td>{{ booking.id }}</td>
+                <td>
+                    <strong>
+                        {{ booking.user }}
+                    </strong>
+                </td>
+                <td>{{ booking.trek }}</td>
+                <td>{{ booking.amount }}</td>
+                <td class="d-flex">
+                    <i class="bi bi-currency-rupee"></i>
+                    {{ booking.payment_status}}
+                </td>
+                <td>{{ booking.booking_date }}</td>
+                <td>
+                    {% if booking.status == "Booked"%}
+                    <span class="badge bg-success">
+                        {{ booking.status}}
+                    </span>
+
+                    {% elif booking.status == "Cancelled"%}
+                    <span class="badge bg-danger">
+                        {{ booking.status}}
+                    </span>
+
+                    {% elif booking.status == "Completed"%}
+                    <span class="badge bg-info">
+                        {{ booking.status}}
+                    </span>
+
+                    {% else %}
+                    <span class="badge bg-warning">
+                        Not Found
+                    </span>
+                    {% endif %}
+                </td>
+            </tr>
+
+
+            {% endfor %}
+ 
+
+        </tbody>
+
+    </table>
+</div>

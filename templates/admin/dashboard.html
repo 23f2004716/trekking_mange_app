@@ -1,9 +1,84 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Dashboard</title>
-</head>
-<body>
-    <h1>Admin Dashboard</h1>
-</body>
-</html>
+{% extends "index.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid vh-100 overflow-hidden">
+
+    <div class="row h-100">
+
+        <!-- Sidebar -->
+        <div class="col-md-2 bg-dark text-white d-flex flex-column justify-content-between vh-100 overflow-auto p-0">
+
+            <div>
+
+                <div class="p-3 border-bottom">
+                    <h4 class="mb-0">
+                        Trek Admin
+                    </h4>
+                </div>
+
+                {% include "admin/navbar_link.html" %}
+
+            </div>
+
+            <div class="border-top p-3">
+
+                <a href="{{ url_for('auth.logout') }}"
+                   class="nav-link text-danger d-flex align-items-center gap-2">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 vh-100 overflow-auto p-4">
+
+            <div class="tab-content">
+
+                <div class="tab-pane fade show active" id="dashboard">
+                    {% include "admin/dashboard_cards.html" %}
+                </div>
+
+                <div class="tab-pane fade" id="bookings">
+                    {% include "admin/bookings.html" %}
+                </div>
+
+                <div class="tab-pane fade" id="treks">
+                    {% include "admin/treks.html" %}
+                </div>
+
+                <div class="tab-pane fade" id="staff">
+                    {% include "admin/staff.html" %}
+                </div>
+
+                <div class="tab-pane fade" id="users">
+                    {% include "admin/users.html" %}
+                </div>
+
+                <div class="tab-pane fade" id="search">
+                    {% include "admin/search.html" %}
+                </div>
+
+                <div class="tab-pane fade" id="reports">
+                    <h1>Report Page</h1>
+                </div>
+
+                <div class="tab-pane fade" id="settings">
+                    <img src="https://www.flaticon.com/free-icon/settings_900834"
+                         alt="Settings Icon">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
