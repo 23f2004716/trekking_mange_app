@@ -1,0 +1,457 @@
+{% extends "index.html" %}
+
+{% block title %}
+{{ trek.name }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid bg-light">
+
+    <div class="row min-vh-100">
+
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2 p-0">
+            {% include "user/sidebar.html" %}
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10 p-4">
+
+            <!-- Hero Card -->
+            <div class="card shadow-sm border-0 mb-4">
+
+                <img src="{{ trek.image_url }}"
+                     class="card-img-top"
+                     style="height:400px; object-fit:cover;"
+                     alt="{{ trek.name }}">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                        <div>
+
+                            <h2 class="fw-bold">
+                                {{ trek.name }}
+                            </h2>
+
+                            <p class="text-muted mb-2">
+                                <i class="bi bi-geo-alt-fill me-2"></i>
+                                {{ trek.destination }}
+                            </p>
+
+                        </div>
+
+                        <span class="badge bg-primary fs-6">
+                            {{ trek.difficulty.value }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Quick Stats -->
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-3">
+
+                    <div class="card border-0 shadow-sm text-center">
+
+                        <div class="card-body">
+
+                            <i class="bi bi-clock-history fs-1 text-primary"></i>
+
+                            <h5 class="mt-2">
+                                {{ trek.duration }}
+                            </h5>
+
+                            <small class="text-muted">
+                                Days
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card border-0 shadow-sm text-center">
+
+                        <div class="card-body">
+
+                            <i class="bi bi-calendar-event fs-1 text-success"></i>
+
+                            <h6 class="mt-2">
+                                {{ trek.start_date.strftime('%d %b') }}
+                            </h6>
+
+                            <small class="text-muted">
+                                Start Date
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card border-0 shadow-sm text-center">
+
+                        <div class="card-body">
+
+                            <i class="bi bi-people-fill fs-1 text-warning"></i>
+
+                            <h5 class="mt-2">
+                                {{ trek.available_slots }}
+                            </h5>
+
+                            <small class="text-muted">
+                                Slots Left
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card border-0 shadow-sm text-center">
+
+                        <div class="card-body">
+
+                            <i class="bi bi-currency-rupee fs-1 text-danger"></i>
+
+                            <h5 class="mt-2">
+                                ₹{{ "%.2f"|format(trek.price) }}
+                            </h5>
+
+                            <small class="text-muted">
+                                Price
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <!-- Left Side -->
+                <div class="col-lg-8">
+
+                    <!-- Description -->
+
+                    <div class="card border-0 shadow-sm mb-4">
+
+                        <div class="card-header bg-white">
+
+                            <h5 class="fw-bold mb-0">
+                                Trek Description
+                            </h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <p class="text-muted">
+
+                                {{ trek.description }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Trek Information -->
+
+                    <div class="card border-0 shadow-sm mb-4">
+
+                        <div class="card-header bg-white">
+
+                            <h5 class="fw-bold mb-0">
+                                Trek Information
+                            </h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <table class="table table-bordered align-middle">
+
+                                <tr>
+                                    <th width="35%">Destination</th>
+                                    <td>{{ trek.destination }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Difficulty</th>
+                                    <td>{{ trek.difficulty.value }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Duration</th>
+                                    <td>{{ trek.duration }} Days</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Start Date</th>
+                                    <td>{{ trek.start_date.strftime('%d %b %Y') }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>End Date</th>
+                                    <td>{{ trek.end_date.strftime('%d %b %Y') }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Available Slots</th>
+                                    <td>{{ trek.available_slots }}/{{ trek.total_slots }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Price</th>
+                                    <td>
+                                        <strong class="text-success">
+                                            ₹{{ "%.2f"|format(trek.price) }}
+                                        </strong>
+                                    </td>
+                                </tr>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                                        <!-- Trek Highlights -->
+
+                    <div class="card border-0 shadow-sm mb-4">
+
+                        <div class="card-header bg-white">
+
+                            <h5 class="fw-bold mb-0">
+                                Trek Highlights
+                            </h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <ul class="list-group list-group-flush">
+
+                                <li class="list-group-item">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Scenic mountain trails
+                                </li>
+
+                                <li class="list-group-item">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Certified trek leaders
+                                </li>
+
+                                <li class="list-group-item">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Camping under the stars
+                                </li>
+
+                                <li class="list-group-item">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    Fresh meals during the trek
+                                </li>
+
+                                <li class="list-group-item">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    First-aid and emergency support
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Assigned Trek Guide -->
+
+                    {% if trek.staff %}
+
+                    <div class="card border-0 shadow-sm mb-4">
+
+                        <div class="card-header bg-white">
+
+                            <h5 class="fw-bold mb-0">
+                                Trek Guide
+                            </h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="d-flex align-items-center">
+
+                                <div class="me-3">
+
+                                    <i class="bi bi-person-circle display-4 text-primary"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h5 class="mb-1">
+                                        {{ trek.staff.name }}
+                                    </h5>
+
+                                    <p class="text-muted mb-0">
+                                        Experienced Trek Leader
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Right Side -->
+
+                <div class="col-lg-4">
+
+                    <div class="card border-0 shadow-sm sticky-top">
+
+                        <div class="card-header bg-success text-white">
+
+                            <h4 class="mb-0">
+                                Booking Summary
+                            </h4>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <h2 class="fw-bold text-success">
+                                ₹{{ "%.2f"|format(trek.price) }}
+                            </h2>
+
+                            <hr>
+
+                            <p>
+                                <i class="bi bi-calendar-event me-2"></i>
+
+                                <strong>Dates:</strong><br>
+
+                                {{ trek.start_date.strftime('%d %b %Y') }}
+                                -
+                                {{ trek.end_date.strftime('%d %b %Y') }}
+
+                            </p>
+
+                            <p>
+
+                                <i class="bi bi-clock me-2"></i>
+
+                                <strong>Duration:</strong>
+
+                                {{ trek.duration }} Days
+
+                            </p>
+
+                            <p>
+
+                                <i class="bi bi-people-fill me-2"></i>
+
+                                <strong>Available Slots:</strong>
+
+                                {{ trek.available_slots }}
+
+                            </p>
+
+                            <p>
+
+                                <i class="bi bi-bar-chart-fill me-2"></i>
+
+                                <strong>Difficulty:</strong>
+
+                                {{ trek.difficulty.value }}
+
+                            </p>
+
+                            <hr>
+
+                            <form method="POST"
+                                  action="{{ url_for('user.create_booking') }}">
+
+                                <input
+                                    type="hidden"
+                                    name="trek_id"
+                                    value="{{ trek.id }}">
+
+                                {% if trek.available_slots > 0 %}
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-success w-100 mb-2">
+
+                                    <i class="bi bi-check-circle me-2"></i>
+
+                                    Book This Trek
+
+                                </button>
+
+                                {% else %}
+
+                                <button
+                                    class="btn btn-secondary w-100 mb-2"
+                                    disabled>
+
+                                    <i class="bi bi-x-circle me-2"></i>
+
+                                    Sold Out
+
+                                </button>
+
+                                {% endif %}
+
+                            </form>
+
+                            <a href="{{ url_for('user.list_treks') }}"
+                               class="btn btn-outline-primary w-100">
+
+                                <i class="bi bi-arrow-left me-2"></i>
+
+                                Back to Treks
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
