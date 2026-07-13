@@ -239,7 +239,7 @@ def create_trek():
             start_date=datetime.strptime(data["start_date"], "%Y-%m-%d").date(),
             end_date=datetime.strptime(data["end_date"], "%Y-%m-%d").date(),
             assigned_staff_id=int(data["assigned_staff_id"]) if data.get("assigned_staff_id") else None,
-            status=TrekStatus.PENDING,
+            status=TrekStatus(data["status"]),
             description=data.get("description"),
             image_url=data.get("image_url")
         )
@@ -345,9 +345,13 @@ def edit_trek(trek_id):
         flash("Trek updated successfully!", "success")
         return redirect(url_for("admin.admin_dashboard"))
 
+    # Fetch all staff members for the dropdown
+    staff_members = User.query.filter_by(role=UserRole.STAFF).all()
+
     return render_template(
         "admin/edit_trek.html",
-        trek=trek
+        trek=trek,
+        staff_members=staff_members
     )
     
     

@@ -449,24 +449,4 @@ class TrekReview(BaseModel):
 
 
     
-    __tablename__ = "report_logs"
     
-    type = db.Column(
-        db.Enum(ReportType),
-        nullable = False
-    )
-    
-    generated_at = db.Column(
-        db.DateTime,
-        default = datetime.now(UTC)
-    )
-    
-    file_path = db.Column(
-        db.String(255)
-    )
-    
-    status = db.Column(
-        db.Enum(ReportStatus),
-        default = ReportStatus.COMPLETED,
-        nullable = False
-    )
