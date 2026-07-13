@@ -92,9 +92,7 @@ def admin_dashboard():
         Trek.query
         .order_by(
             Trek.created_at.desc()
-        )
-        .limit(2)
-        .all()
+        ).all()
     )
 
     recent_trek_data = []

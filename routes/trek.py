@@ -66,7 +66,16 @@ def user_dashboard():
         
         recent_bookings=bookings,
         
-        available_treks = open_treks
+        available_treks = (
+            Trek.query
+            .filter(
+                Trek.status.in_(
+                    [TrekStatus.OPEN, TrekStatus.APPROVED]
+                )
+            )
+            .order_by(Trek.start_date.asc())
+            .all()
+        )
     )
     
     
