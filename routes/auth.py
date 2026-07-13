@@ -35,7 +35,7 @@ def login():
         if user.role == UserRole.ADMIN:
             return redirect(url_for("admin.admin_dashboard"))
         
-        elif user.role == UserRole.USER:
+        elif user.role == UserRole.TREKKER:
             return redirect(url_for("user.user_dashboard"))
         
         elif user.role == UserRole.STAFF:
@@ -49,29 +49,39 @@ def login():
 def register():
     if request.method == "POST":
         data = request.form
+
         name = data.get("name")
-        
         email = data.get("email")
         mobile_number = data.get("mobile_number")
         password = data.get("password")
         confirm_password = data.get("confirm_password")
-        
+
         if password != confirm_password:
             flash("Passwords do not match.", "danger")
             return redirect(url_for("auth.register"))
-        user=User(
+
+        existing_user = User.query.filter_by(email=email).first()
+
+        if existing_user:
+            flash("Email already registered.", "danger")
+            return redirect(url_for("auth.register"))
+
+        user = User(
             name=name,
             email=email,
             mobile_number=mobile_number,
-            password=password,
             role=UserRole.TREKKER
         )
-        db.session.add(user)
+
         user.set_password(password)
+
+        db.session.add(user)
         db.session.commit()
-        
+
+        flash("Registration successful. Please login.", "success")
+        return redirect(url_for("auth.login"))
+
     return render_template("register.html")
-    
     
 
 @auth.route("/logout")
