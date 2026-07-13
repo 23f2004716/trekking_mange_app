@@ -142,17 +142,7 @@ class User(BaseModel):
         cascade="all, delete-orphan"
     )
 
-    notifications = db.relationship(
-        "Notification",
-        back_populates="user",
-        cascade="all, delete-orphan"
-    )
     
-    export_jobs = db.relationship(
-    "ExportJob",
-    back_populates="user",
-    cascade="all, delete-orphan"
-    )
     
     reviews = db.relationship(
     "TrekReview",
@@ -410,53 +400,53 @@ class Booking(BaseModel):
     )
     
 class TrekReview(BaseModel):
-    
     __tablename__ = "trek_reviews"
-    
+
     user_id = db.Column(
         db.Integer,
         db.ForeignKey("users.id"),
-        nullable = False
+        nullable=False
     )
-    
+
     trek_id = db.Column(
         db.Integer,
         db.ForeignKey("treks.id"),
-        nullable = False
+        nullable=False
     )
-    
+
     rating = db.Column(
         db.Integer,
-        nullable = False
+        nullable=False
     )
-    
+
     comment = db.Column(
         db.Text,
-        nullable = True
+        nullable=True
     )
-    
+
     user = db.relationship(
         "User",
-        back_populates="reviews",
+        back_populates="reviews"
     )
-    
+
     trek = db.relationship(
         "Trek",
         back_populates="reviews"
     )
-    
+
     __table_args__ = (
         db.UniqueConstraint(
             'user_id',
             'trek_id',
-            name = "unique_review_per_user_per_trek"
+            name="unique_review_per_user_per_trek"
         ),
         db.CheckConstraint(
             'rating >= 1 AND rating <= 5',
-            name = "rating_validation"
+            name="rating_validation"
         )
     )
-    
+
+
 
     
     __tablename__ = "report_logs"

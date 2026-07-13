@@ -17,7 +17,7 @@
   </head>
   <body >
   
-
+    {% include "navbar.html" %}
 
     <div class="container-fluid px-4 py-4 main-content">
        <!-- d-flex justify-content-center align-items-center vh-75  -->
@@ -46,11 +46,7 @@
       <!-- Content -->
       {% block content %}{% endblock %}
     </div>
-      <!-- Navigation buttons -->
-      <div class="navigation-buttons d-flex justify-content-center align-items-center position-fixed fixed-bottom w-100 mt-2 mb-2">
-        <button onclick="window.history.back();" class="btn btn-dark">Go Backward</button>
-        <button onclick="window.history.forward();" class="btn btn-warning ms-4">Go Forward</button>
-    </div>
+      
  
     <!-- Move scripts here -->
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>

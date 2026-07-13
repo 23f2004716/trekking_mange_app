@@ -4,6 +4,7 @@ from flask_migrate import Migrate
 from db import db
 from config.config import Config
 
+from routes.main import main
 from routes.auth import auth
 from routes.admin import admin
 from routes.staff import staff 
@@ -16,6 +17,7 @@ db.init_app(app)
 
 migrate = Migrate(app, db)
 
+app.register_blueprint(main)
 app.register_blueprint(auth)
 app.register_blueprint(admin)
 app.register_blueprint(staff)
