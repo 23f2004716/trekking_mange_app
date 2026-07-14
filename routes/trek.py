@@ -398,19 +398,17 @@ def cancel_booking(booking_id):
 def user_history():
     user_id = session.get("user_id")
 
-    completed_bookings = (
+    bookings = (
         Booking.query
-        .filter(
-            Booking.user_id == user_id,
-            Booking.status == BookingStatus.COMPLETED
-        )
+        .filter(Booking.user_id == user_id)
         .order_by(Booking.booking_date.desc())
         .all()
     )
 
-    history_data=[]
-    for booking in completed_bookings:
-        
+    history_data = []
+
+    for booking in bookings:
+
         history_data.append({
             "id": booking.id,
             "name": booking.trek.name,
@@ -429,76 +427,13 @@ def user_history():
             "status": booking.status.value
         })
 
+    return render_template(
+        "user/history.html",
+        history_data=history_data
+    )
 
 
-    if not history_data:
-        history_data = [
-        {
-            "name": "Kedarkantha Trek",
-            "booking_date": "10 Jan 2026",
-            "trek_dates": "15 Jan - 20 Jan 2026",
-            "completed_date": "20 Jan 2026",
-            "amount": 8500,
-            "payment_status": "PAID"
-        },
-        {
-            "name": "Roopkund Trek",
-            "booking_date": "05 Apr 2026",
-            "trek_dates": "10 Apr - 16 Apr 2026",
-            "completed_date": "16 Apr 2026",
-            "amount": 12000,
-            "payment_status": "PAID"
-        },
-        {
-            "name": "Kuari Pass Trek",
-            "booking_date": "01 May 2026",
-            "trek_dates": "05 May - 11 May 2026",
-            "completed_date": "11 May 2026",
-            "amount": 9500,
-            "payment_status": "PAID"
-        },
-        {
-            "name": "Hampta Pass Trek",
-            "booking_date": "12 Jun 2026",
-            "trek_dates": "18 Jun - 23 Jun 2026",
-            "completed_date": "23 Jun 2026",
-            "amount": 11000,
-            "payment_status": "PAID"
-        },
-        {
-            "name": "Valley of Flowers Trek",
-            "booking_date": "01 Jul 2026",
-            "trek_dates": "08 Jul - 13 Jul 2026",
-            "completed_date": "13 Jul 2026",
-            "amount": 7800,
-            "payment_status": "PAID"
-        },
-        {
-            "name": "Tarsar Marsar Trek",
-            "booking_date": "28 Jul 2026",
-            "trek_dates": "03 Aug - 09 Aug 2026",
-            "completed_date": "09 Aug 2026",
-            "amount": 14500,
-            "payment_status": "PAID"
-        },
-        {
-            "name": "Goechala Trek",
-            "booking_date": "25 Aug 2026",
-            "trek_dates": "01 Sep - 08 Sep 2026",
-            "completed_date": "08 Sep 2026",
-            "amount": 16000,
-            "payment_status": "PAID"
-        },
-        {
-            "name": "Sandakphu Trek",
-            "booking_date": "05 Oct 2026",
-            "trek_dates": "12 Oct - 17 Oct 2026",
-            "completed_date": "17 Oct 2026",
-            "amount": 9800,
-            "payment_status": "PAID"
-        }
-    ]
-
+    
     return render_template(
         "user/history.html",
         bookings=history_data

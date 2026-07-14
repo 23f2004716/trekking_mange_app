@@ -1,0 +1,112 @@
+{% extends "index.html" %}
+
+{% block title %}
+Settings
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid bg-light">
+    <div class="row min-vh-100">
+
+
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10 p-4">
+
+            <h2 class="mb-4">System Settings</h2>
+
+            <form>
+
+                <!-- General -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        General Settings
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+                            <label class="form-label">Website Name</label>
+                            <input type="text" class="form-control"
+                                   value="Trek Management System">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Support Email</label>
+                            <input type="email" class="form-control"
+                                   value="support@trek.com">
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Booking -->
+                <div class="card shadow-sm mb-4">
+
+                    <div class="card-header bg-success text-white">
+                        Booking Settings
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   checked>
+                            <label class="form-check-label">
+                                Allow New Bookings
+                            </label>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   checked>
+                            <label class="form-check-label">
+                                Allow Trek Reviews
+                            </label>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Security -->
+                <div class="card shadow-sm mb-4">
+
+                    <div class="card-header bg-danger text-white">
+                        Security
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Session Timeout (minutes)
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   value="30">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button class="btn btn-primary" disabled>
+                    Save Settings
+                </button>
+
+                <small class="text-muted ms-3">
+                    (Settings are currently for demonstration only.)
+                </small>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

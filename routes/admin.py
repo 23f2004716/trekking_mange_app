@@ -426,6 +426,69 @@ def toggle_staff_status(user_id):
     
     return redirect(request.referrer or url_for("admin.admin_dashboard"))
     
+
+@admin.route("/reports")
+@login_required
+@admin_required
+def reports():
+
+    total_users = User.query.filter_by(
+        role=UserRole.TREKKER
+    ).count()
+
+    total_staff = User.query.filter_by(
+        role=UserRole.STAFF
+    ).count()
+
+    total_treks = Trek.query.count()
+
+    total_bookings = Booking.query.count()
+
+    booked = Booking.query.filter_by(
+        status=BookingStatus.BOOKED
+    ).count()
+
+    completed = Booking.query.filter_by(
+        status=BookingStatus.COMPLETED
+    ).count()
+
+    cancelled = Booking.query.filter_by(
+        status=BookingStatus.CANCELLED
+    ).count()
+
+    total_revenue = (
+        db.session.query(db.func.sum(Booking.amount))
+        .filter(Booking.payment_status == PaymentStatus.PAID)
+        .scalar()
+    ) or 0
+
+    approved_treks = Trek.query.filter_by(
+        status=TrekStatus.APPROVED
+    ).count()
+
+    pending_treks = Trek.query.filter_by(
+        status=TrekStatus.PENDING
+    ).count()
+
+    return render_template(
+        "admin/reports.html",
+        total_users=total_users,
+        total_staff=total_staff,
+        total_treks=total_treks,
+        total_bookings=total_bookings,
+        booked=booked,
+        completed=completed,
+        cancelled=cancelled,
+        total_revenue=total_revenue,
+        approved_treks=approved_treks,
+        pending_treks=pending_treks,
+    )
+
+@admin.route("/settings")
+@login_required
+@admin_required
+def settings():
+    return render_template("admin/settings.html")
  
 @admin.route("/staff/<int:user_id>/toggle-approval", methods=["POST"])
 @admin_required

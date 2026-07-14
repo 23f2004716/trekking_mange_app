@@ -1,0 +1,126 @@
+{% extends "index.html" %}
+
+{% block title %}
+Reports
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid bg-light">
+    <div class="row min-vh-100">
+
+        <!-- Main -->
+        <div class="col-md-9 col-lg-10 p-4">
+
+            <h2 class="mb-4">System Reports</h2>
+
+            <div class="row g-4">
+
+                <div class="col-md-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body text-center">
+                            <h6>Total Users</h6>
+                            <h2>{{ total_users }}</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body text-center">
+                            <h6>Total Staff</h6>
+                            <h2>{{ total_staff }}</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body text-center">
+                            <h6>Total Treks</h6>
+                            <h2>{{ total_treks }}</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body text-center">
+                            <h6>Total Revenue</h6>
+                            <h2>₹{{ "%.2f"|format(total_revenue) }}</h2>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="my-5">
+
+            <h4>Booking Statistics</h4>
+
+            <table class="table table-bordered table-hover mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Status</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Booked</td>
+                        <td>{{ booked }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Completed</td>
+                        <td>{{ completed }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Cancelled</td>
+                        <td>{{ cancelled }}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <hr class="my-5">
+
+            <h4>Trek Statistics</h4>
+
+            <table class="table table-bordered">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Status</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Approved Treks</td>
+                        <td>{{ approved_treks }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Pending Treks</td>
+                        <td>{{ pending_treks }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Total Bookings</td>
+                        <td>{{ total_bookings }}</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
